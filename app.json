@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "project1",
+    "slug": "project1",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "project1",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
