@@ -1,5 +1,5 @@
-import { View } from 'react-native';
+import App from '../components/App/App';
 
 export default function Index() {
-  return <View style={{ flex: 1 }} />;
+  return <App />;
 }

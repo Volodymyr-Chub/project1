@@ -1,0 +1,11 @@
+#Settings-container {
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#Settings-title {
+    color: #ffffff !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+}
+
