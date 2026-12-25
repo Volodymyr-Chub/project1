@@ -1,41 +1,27 @@
+#CounterButton-button, #CounterButton-restartButton {
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+}
 #CounterButton-button {
-    width: 84px !important;
-    height: 84px !important;
-    border-radius: 42px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background-color: #236f78 !important;
-    border-width: 1px !important;
-    border-color: #50aab0 !important;
-    box-shadow: 0 5px 8px rgba(80, 170, 176, 0.3) !important;
+    width: clamp(64px, 12vh, 94px);
+    aspect-ratio: 1;
 }
-
+#CounterButton-button:first-child {
+    background-color: var(--gold);
+    border-color: transparent;
+    box-shadow: var(--glow);
+}
+#CounterButton-label { color: var(--text); font-size: 38px; font-weight: 500; }
+#CounterButton-button:first-child #CounterButton-label { color: var(--ink); }
 #CounterButton-restartButton {
-    width: 150px !important;
-    height: 48px !important;
-    border-radius: 16px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background-color: #ffffff !important;
-    border-width: 1px !important;
-    border-color: #ffffff !important;
-    margin-top: 16px !important;
-    flex-direction: row !important;
-    gap: 8px !important;
+    flex-direction: row;
+    padding: 0 22px;
+    height: 46px;
+    gap: 7px;
+    margin-top: 8px;
 }
-
-#CounterButton-label {
-    color: #ffffff !important;
-    font-size: 32px !important;
-}
-
-#CounterButton-restartLabel {
-    color: #171717 !important;
-    font-size: 17px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.3px !important;
-}
-
-#CounterButton-restartIcon { font-size: 26px !important; color: #171717 !important; }
-#CounterButton-button:disabled, #CounterButton-restartButton:disabled, #CounterButton-button[aria-disabled="true"], #CounterButton-restartButton[aria-disabled="true"] { opacity: 0.4 !important; }
-#CounterButton-button:active:not([aria-disabled="true"]), #CounterButton-restartButton:active:not([aria-disabled="true"]) { background-color: #328b91 !important; transform: scale(0.94) !important; }
+#CounterButton-restartLabel { color: var(--text); font-size: 15px; font-weight: 600; }
+#CounterButton-restartIcon { font-size: 21px !important; color: var(--muted) !important; }

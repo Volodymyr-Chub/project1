@@ -1,11 +1,51 @@
 #App-container {
-    flex: 1 !important;
-    background-color: #000000 !important;
+    --background: #090909;
+    --surface: #181818;
+    --raised: #272727;
+    --line: #343434;
+    --gold: #f4c95d;
+    --ink: #1b1508;
+    --text: #faf9f6;
+    --muted: #b0b0b0;
+    --glow: 0 4px 20px rgb(244 201 93 / 12%);
+    flex: 1;
+    background-color: var(--background);
+    padding-top: env(safe-area-inset-top);
+    color-scheme: dark;
 }
-
 #App-content {
-    flex: 1 !important;
-    align-items: center !important;
-    justify-content: center !important;
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+#App-container [role="button"] {
+    transition: background-color 140ms, opacity 120ms, transform 120ms;
+}
+#App-container [role="button"]:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+}
+@media (hover: hover) {
+    #App-container [role="button"]:hover:not([aria-disabled="true"]) {
+        background-color: var(--raised);
+    }
+    #App-container :is(#CounterButton-button:first-child, #profile-saveButton):hover:not([aria-disabled="true"]) {
+        background-color: #ffda7c;
+    }
+}
+#App-container [role="button"]:active:not([aria-disabled="true"]) {
+    opacity: .76;
+    transform: scale(.97);
+}
+#App-container [aria-busy="true"] { opacity: .7; cursor: progress; }
+#App-container [aria-disabled="true"] {
+    opacity: .42;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+    #App-container [role="button"] { transition: none; transform: none; }
 }
 

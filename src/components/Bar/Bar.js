@@ -5,26 +5,28 @@ import { FontAwesome5, Ionicons, MaterialCommunityIcons } from '@expo/vector-ico
 const items = [
     { label: 'Clicker', Icon: MaterialCommunityIcons, name: 'gesture-tap' },
     { label: 'Wallet', Icon: FontAwesome5, name: 'wallet' },
-    { label: 'Settings', Icon: Ionicons, name: 'settings-outline' },
+    { label: 'Skins', Icon: Ionicons, name: 'color-palette-outline' },
     { label: 'Profile', Icon: Ionicons, name: 'person-circle-outline' },
 ];
 
 export function Bar({ activeTab = 'Clicker', onSelect }) {
     return (
         <View nativeID="Bar-bar">
-            {items.map((item) => (
+            {items.map((item) => {
+                const selected = activeTab === item.label || (activeTab === 'Settings' && item.label === 'Profile');
+                return (
                 <Pressable
                     key={item.label}
                     accessibilityRole="button"
                     accessibilityLabel={item.label}
-                    accessibilityState={{ selected: activeTab === item.label }}
+                    accessibilityState={{ selected }}
                     onPress={() => onSelect?.(item.label)}
                     nativeID="Bar-panel"
                 >
-                    <item.Icon name={item.name} nativeID={activeTab === item.label ? "Bar-activeIcon" : "Bar-icon"} />
-                    <Text nativeID={activeTab === item.label ? "Bar-activeLabel" : "Bar-label"}>{item.label}</Text>
+                    <item.Icon name={item.name} nativeID={selected ? "Bar-activeIcon" : "Bar-icon"} />
+                    <Text nativeID={selected ? "Bar-activeLabel" : "Bar-label"}>{item.label}</Text>
                 </Pressable>
-            ))}
+            );})}
         </View>
     );
 }

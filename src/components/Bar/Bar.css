@@ -1,32 +1,19 @@
 #Bar-bar {
-    width: 100% !important;
-    height: 76px !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-around !important;
-    background-color: #555555 !important;
-    border-top-width: 1px !important;
-    border-top-color: #777777 !important;
+    flex-direction: row;
+    background-color: #121212;
+    border-top: 1px solid var(--line);
+    padding: 6px max(4px, calc(50% - 260px)) calc(6px + env(safe-area-inset-bottom));
 }
-
 #Bar-panel {
-    flex: 1 !important;
-    height: 100% !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 3px !important;
+    flex: 1;
+    height: 62px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 12px;
 }
-
-#Bar-label {
-    font-size: 12px !important;
-    color: #ffffff !important;
-}
-
-#Bar-activeLabel {
-    font-size: 12px !important;
-    color: #72d6cf !important;
-    font-weight: 700 !important;
-}
-
-#Bar-icon, #Bar-activeIcon { font-size: 30px !important; color: #ffffff !important; }
-#Bar-activeIcon { color: #72d6cf !important; }
+#Bar-label, #Bar-activeLabel { font-size: 12px; font-weight: 600; }
+#Bar-icon, #Bar-activeIcon { font-size: 23px !important; }
+#Bar-label, #Bar-icon { color: var(--muted) !important; }
+#Bar-activeLabel, #Bar-activeIcon { color: var(--gold) !important; }
+#Bar-activeIcon { text-shadow: 0 0 12px rgb(244 201 93 / 18%); }
