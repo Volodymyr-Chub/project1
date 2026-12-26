@@ -97,6 +97,9 @@
     width: min(96vw, 50.4vh, 420px);
     aspect-ratio: 1;
 }
+#Counter-squirrel[data-gatherer="true"] {
+    width: min(78.6vw, 41.3vh, 344px);
+}
 
 #Counter-squirrelImage { width: 100% !important; height: 100% !important; }
 #App-container #Counter-squirrel:hover { background-color: transparent; }

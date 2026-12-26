@@ -4,10 +4,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { View } from 'react-native';
 import { Counter } from '../Counter/Counter';
 import { Bar } from '../Bar/Bar';
-import { Wallet } from '../Wallet/Wallet';
 import { Settings } from '../Settings/Settings';
 import { Profile } from '../Profile/Profile';
 import { Skins } from '../Skins/Skins';
+import { skins } from '../Skins/skinData';
 
 export default function App() {
     const [activeTab, setActiveTab] = useState('Clicker');
@@ -29,7 +29,7 @@ export default function App() {
             }
             const value = values.clickCount;
             const savedSkin = Number(values.selectedSkin);
-            if (savedSkin === 100 && Number(value) >= 100) setSelectedSkin(100);
+            if (values.selectedSkin !== null && skins.some((skin) => skin.taps === savedSkin && skin.image && Number(value) >= skin.taps)) setSelectedSkin(savedSkin);
             else if (values.selectedSkin === null && Number(value) >= 100) setSelectedSkin(100);
             if (value !== null) {
                 const saved = Number(value);
@@ -68,7 +68,6 @@ export default function App() {
 
     const renderScreen = () => {
         switch (activeTab) {
-            case 'Wallet': return <Wallet />;
             case 'Settings': return <Settings />;
             case 'Skins': return countLoaded ? <Skins count={count} selectedSkin={selectedSkin} onSelect={setSelectedSkin} /> : null;
             case 'Profile': return <Profile name={profileName} onChangeName={setProfileName} avatar={avatar} onChangeAvatar={setAvatar} onNavigate={setActiveTab} />;

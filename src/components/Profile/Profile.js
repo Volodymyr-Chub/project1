@@ -72,8 +72,6 @@ export function Profile({ name, onChangeName, avatar, onChangeAvatar, onNavigate
 
             <Text nativeID="profile-sectionTitle">EXPLORE</Text>
             <View nativeID="profile-menu">
-                <MenuItem icon="wallet-outline" title="Wallet" description="View your wallet" onPress={() => onNavigate('Wallet')} />
-                <View nativeID="profile-divider" />
                 <MenuItem icon="settings-outline" title="Settings" description="Manage your preferences" onPress={() => onNavigate('Settings')} />
             </View>
         </ScrollView>
