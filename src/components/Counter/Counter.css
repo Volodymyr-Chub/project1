@@ -72,6 +72,12 @@
     border-radius: 22px;
     background-color: var(--surface);
 }
+.Counter-confetti {
+    position: absolute;
+    width: min(100%, 520px);
+    aspect-ratio: 1;
+    pointer-events: none;
+}
 #Counter-rewardEyebrow { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
 #Counter-rewardCount { color: var(--muted); font-size: 15px; margin-top: 16px; }
 #Counter-rewardName { color: var(--text); font-size: 24px; font-weight: 700; text-align: center; margin-top: 6px; }
@@ -93,11 +99,11 @@
     aspect-ratio: 1086 / 1448;
     cursor: pointer;
 }
-#Counter-squirrel[data-bow="true"] {
+#Counter-squirrel[data-size="square"] {
     width: min(96vw, 50.4vh, 420px);
     aspect-ratio: 1;
 }
-#Counter-squirrel[data-gatherer="true"] {
+#Counter-squirrel[data-size="compact"] {
     width: min(78.6vw, 41.3vh, 344px);
 }
 

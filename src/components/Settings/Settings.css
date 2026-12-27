@@ -1,11 +1,64 @@
-#Settings-container {
-    align-items: center;
-    justify-content: center;
+#Settings-scroll { width: 100%; flex: 1; }
+#Settings-scroll > div {
+    width: 100%;
+    max-width: 520px;
+    align-self: center;
+    padding: clamp(24px, 5vh, 48px) 24px 32px;
 }
+#Settings-eyebrow { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px; }
 #Settings-title {
     color: var(--text);
     font-size: 32px;
     letter-spacing: -.8px;
     font-weight: 700;
+}
+#Settings-section {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 28px 0 12px;
+}
+#Settings-group {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+}
+#Settings-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 17px 16px;
+    gap: 12px;
+}
+#Settings-row + #Settings-row { border-top: 1px solid var(--line); }
+#Settings-icon, #Settings-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background-color: var(--raised);
+    align-items: center;
+    justify-content: center;
+}
+#Settings-copy { flex: 1; min-width: 0; }
+#Settings-label { color: var(--text); font-size: 16px; font-weight: 600; }
+#Settings-detail { color: var(--muted); font-size: 13px; line-height: 18px; margin-top: 3px; }
+#Settings-track {
+    width: 44px;
+    height: 26px;
+    padding: 3px;
+    border-radius: 13px;
+    background-color: #535353;
+}
+#Settings-thumb { width: 20px; height: 20px; border-radius: 50%; background-color: var(--text); }
+#Settings-row[aria-checked="true"] #Settings-track { background-color: var(--gold); }
+#Settings-row[aria-checked="true"] #Settings-thumb { transform: translateX(18px); background-color: var(--ink); }
+#Settings-row[role="switch"]:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+#Settings-row[role="switch"]:active { opacity: .76; }
+@media (hover: hover) {
+    #Settings-row[role="switch"]:hover { background-color: var(--raised); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #Settings-thumb { transition: transform 140ms ease; }
 }
 

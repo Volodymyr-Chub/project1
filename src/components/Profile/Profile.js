@@ -1,25 +1,39 @@
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import * as ImagePicker from 'expo-image-picker';
+import { Avatar, avatars } from './Avatar';
 import './Profile.css';
-import { Alert, Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
-export function Profile({ name, onChangeName, avatar, onChangeAvatar, onNavigate }) {
+export function Profile({ name, onChangeName, count, avatar, onChangeAvatar, onNavigate }) {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState(name);
 
-    const chooseAvatar = async () => {
-        try {
-            const result = await ImagePicker.launchImageLibraryAsync({
-                mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.3, base64: true,
-            });
-            if (!result.canceled && result.assets[0]?.base64) {
-                onChangeAvatar(`data:image/jpeg;base64,${result.assets[0].base64}`);
-            }
-        } catch {
-            Alert.alert('Error', 'Failed to select image. Please try again.');
-        }
-    };
+    const [choosing, setChoosing] = useState(false);
+
+    if (choosing) {
+        return (
+            <ScrollView nativeID="profile-scroll" key="avatars">
+                <View nativeID="avatar-heading">
+                    <Text nativeID="profile-title">Choose avatar</Text>
+                    <Pressable accessibilityRole="button" accessibilityLabel="Close" nativeID="profile-editButton" onPress={() => setChoosing(false)}>
+                        <Ionicons name="close" size={24} color="#faf9f6" />
+                    </Pressable>
+                </View>
+                <View nativeID="avatar-grid">
+                    {avatars.filter(item => item.skin.taps <= count).map(item => {
+                        return (
+                            <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={item.skin.name}
+                                aria-pressed={avatar.id === item.id} dataSet={{ avatarOption: 'true' }}
+                                onPress={() => { onChangeAvatar(item.id); setChoosing(false); }}>
+                                <Avatar avatar={item} size={86} />
+                                <Text nativeID="avatar-name">{item.skin.name}</Text>
+                            </Pressable>
+                        );
+                    })}
+                </View>
+            </ScrollView>
+        );
+    }
 
     const saveName = () => {
         const nextName = draft.trim();
@@ -37,9 +51,9 @@ export function Profile({ name, onChangeName, avatar, onChangeAvatar, onNavigate
             </View>
 
             <View nativeID="profile-profileCard">
-                <Pressable accessibilityRole="button" accessibilityLabel="Choose profile photo" onPress={chooseAvatar} nativeID="profile-avatar">
-                    {avatar ? <Image source={{ uri: avatar }} nativeID="profile-avatarImage" /> : <Ionicons name="person" nativeID="profile-personIcon" />}
-                    <View nativeID="profile-camera"><Ionicons name="camera" nativeID="profile-cameraIcon" /></View>
+                <Pressable accessibilityRole="button" accessibilityLabel="Choose avatar" onPress={() => setChoosing(true)} nativeID="profile-avatar">
+                    <Avatar avatar={avatar} size={89} />
+                    <View nativeID="profile-camera"><Ionicons name="pencil" nativeID="profile-cameraIcon" /></View>
                 </Pressable>
                 {editing ? (
                     <View nativeID="profile-editRow">

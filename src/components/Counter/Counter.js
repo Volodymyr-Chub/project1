@@ -1,26 +1,25 @@
 import './Counter.css';
 import { useEffect, useRef, useState } from 'react';
+import { useAudioPlayer } from 'expo-audio';
 import { Image, Platform, Pressable, Text, View } from 'react-native';
 import { CounterDisplay } from '../CounterDisplay/CounterDisplay';
 import { skins } from '../Skins/skinData';
+import { Confetti } from './Confetti';
 
-const squirrel = require('./squirrel.png');
-const squirrelTap = require('./squirrel-tap.png');
-const squirrelBow = require('./squirrel-bow.png');
-const squirrelBowTap = require('./squirrel-bow-tap.png');
-const squirrelGatherer = require('./squirrel-gatherer.png');
-const squirrelGathererTap = require('./squirrel-gatherer-tap.png');
+const tapSound = require('./tap.wav');
 const milestones = skins.map((skin) => skin.taps);
 const rewards = skins.map((skin) => skin.name);
 
-export function Counter({ count, setCount, selectedSkin, setSelectedSkin, step = 1, max = 1000000 }) {
+export function Counter({ count, setCount, selectedSkin, setSelectedSkin, settings, step = 1, max = 1000000 }) {
     const [reacting, setReacting] = useState(false);
     const [reward, setReward] = useState(null);
     const reactionTimer = useRef(null);
+    const firstTap = useAudioPlayer(tapSound);
+    const secondTap = useAudioPlayer(tapSound);
+    const nextPlayer = useRef(0);
     const mask = useRef(null);
     const previousCount = useRef(count);
-    const hasBow = selectedSkin === 100 && count >= 100;
-    const hasGatherer = selectedSkin === 250 && count >= 250;
+    const activeSkin = skins.find(skin => skin.taps === selectedSkin && skin.taps <= count && skin.image) ?? skins[0];
     const nextIndex = milestones.findIndex((milestone) => milestone > count);
     const completed = nextIndex === -1;
     const start = completed ? milestones[milestones.length - 1] : milestones[Math.max(0, nextIndex - 1)];
@@ -35,11 +34,11 @@ export function Counter({ count, setCount, selectedSkin, setSelectedSkin, step =
 
     useEffect(() => {
         const reachedIndex = milestones.findLastIndex((milestone) => milestone > previousCount.current && milestone <= count);
-        if (previousCount.current < 100 && count >= 100) setSelectedSkin(100);
-        if (previousCount.current < 250 && count >= 250) setSelectedSkin(250);
         previousCount.current = count;
-        if (reachedIndex > 0) setReward(reachedIndex);
-    }, [count, setSelectedSkin]);
+        if (reachedIndex <= 0) return;
+        if (settings.autoEquip && skins[reachedIndex].image) setSelectedSkin(milestones[reachedIndex]);
+        if (settings.milestones) setReward(reachedIndex);
+    }, [count, setSelectedSkin, settings]);
 
     const loadMask = () => {
         if (Platform.OS !== 'web' || reacting || mask.current) return;
@@ -66,6 +65,14 @@ export function Counter({ count, setCount, selectedSkin, setSelectedSkin, step =
             if (x < 0 || y < 0 || x >= imageMask.width || y >= imageMask.height || imageMask.pixels[(y * imageMask.width + x) * 4 + 3] < 128) return;
         }
         setCount((prev) => Math.min(max, prev + step));
+        if (settings.tapSound) {
+            // Alternate players so rapid taps can overlap.
+            const player = nextPlayer.current === 0 ? firstTap : secondTap;
+            nextPlayer.current = 1 - nextPlayer.current;
+            player.seekTo(0).catch(() => {});
+            player.play();
+        }
+        if (!settings.reactions) return;
         setReacting(true);
         clearTimeout(reactionTimer.current);
         reactionTimer.current = setTimeout(() => setReacting(false), 200);
@@ -90,12 +97,13 @@ export function Counter({ count, setCount, selectedSkin, setSelectedSkin, step =
             </View>
             <View nativeID="Counter-main">
                 <CounterDisplay value={count} />
-                <Pressable nativeID="Counter-squirrel" accessibilityRole="button" accessibilityLabel="Tap the squirrel" onPress={handleIncrement} disabled={count >= max} dataSet={{ reacting: reacting ? 'true' : 'false', bow: hasBow ? 'true' : 'false', gatherer: hasGatherer ? 'true' : 'false' }}>
-                    <Image nativeID="Counter-squirrelImage" source={hasGatherer ? (reacting ? squirrelGathererTap : squirrelGatherer) : hasBow ? (reacting ? squirrelBowTap : squirrelBow) : (reacting ? squirrelTap : squirrel)} resizeMode="contain" onLoad={loadMask} />
+                <Pressable nativeID="Counter-squirrel" accessibilityRole="button" accessibilityLabel="Tap the squirrel" onPress={handleIncrement} disabled={count >= max} dataSet={{ reacting: reacting ? 'true' : 'false', size: activeSkin.size }}>
+                    <Image nativeID="Counter-squirrelImage" source={reacting ? activeSkin.tapImage : activeSkin.image} resizeMode="contain" onLoad={loadMask} />
                 </Pressable>
             </View>
             {reward !== null && (
                 <View nativeID="Counter-rewardOverlay" accessibilityViewIsModal>
+                    <Confetti />
                     <View nativeID="Counter-rewardCard">
                         <Text nativeID="Counter-rewardEyebrow">MILESTONE REACHED</Text>
                         <Text nativeID="Counter-rewardCount">{milestones[reward].toLocaleString('en-US')} taps</Text>
